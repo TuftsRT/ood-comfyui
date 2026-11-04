@@ -14,12 +14,18 @@ set -euo pipefail
 
 # gsub must use the block form: in a replacement *string*, \' means the
 # post-match, which would silently produce a broken quoting.
+#
+# Leading/trailing whitespace is stripped first: users often paste paths
+# with a stray space or newline, which would otherwise become part of the
+# path (e.g. "/cluster/tufts/foo " does not exist). [[:space:]] also covers
+# Unicode spaces such as the non-breaking space that some copy/paste adds.
+<% shq = lambda { |v| "'" + v.to_s.gsub(/\A[[:space:]]+|[[:space:]]+\z/, '').gsub("'") { %q{'\''} } + "'" } %>
 
-MODELDIR=<%= "'" + context.modeldir.to_s.gsub("'") { %q{'\''} } + "'" %>
-DATA_DIR=<%= "'" + context.datadir.to_s.gsub("'") { %q{'\''} } + "'" %>
-VER=<%= "'" + context.version.to_s.gsub("'") { %q{'\''} } + "'" %>
+MODELDIR=<%= shq.call(context.modeldir) %>
+DATA_DIR=<%= shq.call(context.datadir) %>
+VER=<%= shq.call(context.version) %>
 
-EXTRA_PARAMETERS=<%= "'" + context.extra_parameters.to_s.gsub("'") { %q{'\''} } + "'" %>
+EXTRA_PARAMETERS=<%= shq.call(context.extra_parameters) %>
 
 COMFYUI_SIF="/cluster/tufts/ngc/images/comfyui_${VER}.sif"
 
