@@ -1,7 +1,6 @@
 ---
 name: "ComfyUI"
-category: "Interactive Apps"
-subcategory: "AI"
+category: "AI Apps"
 role: "batch_connect"
 description: |
   This app launches an instance of [ComfyUI](https://github.com/comfyanonymous/ComfyUI) on the Tufts HPC system.
