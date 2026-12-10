@@ -1,0 +1,19 @@
+# OnDemand session/runtime artifacts (if the app is run from a dev checkout)
+output/
+*.log
+connection.yml
+user_defined_context.json
+
+# Overlays, images and ComfyUI data that should never be committed
+*.sif
+*.img
+comfyui/
+
+# Editor / OS clutter
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Claude Code local settings
+.claude/settings.local.json
