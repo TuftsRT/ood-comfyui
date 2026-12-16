@@ -1,6 +1,12 @@
 <%
   @partition_filter = :gpu
-  @partition_qos_path = '/etc/ood/config/apps/dashboard/batch_connect/partials/partition_qos.rb'
+  @resource_defaults = {
+    num_cores: 6,
+    num_memory: 32,
+    bc_num_hours: 4,
+    num_gpus: 1
+ }
+ @partition_qos_path = '/etc/ood/config/apps/dashboard/batch_connect/partials/partition_qos.rb'
   _partial_path = '/etc/ood/config/apps/dashboard/batch_connect/partials/resource_discovery.erb'
   ERB.new(File.read(_partial_path)).result(binding)
 %>

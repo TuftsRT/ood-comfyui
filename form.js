@@ -173,7 +173,7 @@ function repopulateGpuTypesForPartition() {
     numGpusFormGroup.style.display = '';
   }
   if (numGpusInput && !numGpusInput.value) {
-    numGpusInput.value = '1';
+    numGpusInput.value = numGpusInput.defaultValue || '1';
   }
 
   var usedKey = selected;
@@ -298,14 +298,14 @@ function updateNumGpusForPartition() {
     return;
   }
 
-  var currentValue = parseInt(numGpusInput.value, 10) || 1;
+  var currentValue = parseInt(numGpusInput.value || numGpusInput.defaultValue, 10) || 1;
   numGpusInput.setAttribute('max', maxGpus);
 
   if (currentValue > maxGpus) {
     numGpusInput.value = maxGpus;
     try { console.log('[num_gpus] update: adjusted value from', currentValue, 'to', maxGpus); } catch (_) {}
   } else if (!numGpusInput.value) {
-    numGpusInput.value = '1';
+    numGpusInput.value = currentValue;
   }
 
   var helpText = numGpusInput.parentElement.querySelector('.form-text, .help-block');
